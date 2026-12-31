@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkNoteText, MAX_NOTE_LENGTH } from "@/lib/notes";
+import { checkNoteText, countNoteCharacters, MAX_NOTE_LENGTH } from "@/lib/notes";
 
 describe("checkNoteText", () => {
   it("trims and accepts a normal note", () => {
@@ -19,5 +19,19 @@ describe("checkNoteText", () => {
       ok: false,
       error: "Keep your note to 280 characters or fewer.",
     });
+  });
+});
+
+describe("countNoteCharacters", () => {
+  it.each([["", 0], ["   \n", 0], ["  Buy string  ", 10], ["two\nlines", 9]])(
+    "counts %j as %i",
+    (text, expected) => {
+      expect(countNoteCharacters(text)).toBe(expected);
+    },
+  );
+
+  it.each([MAX_NOTE_LENGTH, MAX_NOTE_LENGTH + 1])("agrees with the limit check at %i", (length) => {
+    const text = ` ${"a".repeat(length)} `;
+    expect(countNoteCharacters(text) <= MAX_NOTE_LENGTH).toBe(checkNoteText(text).ok);
   });
 });

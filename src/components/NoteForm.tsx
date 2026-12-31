@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { checkNoteText } from "@/lib/notes";
+import { checkNoteText, countNoteCharacters, MAX_NOTE_LENGTH } from "@/lib/notes";
 
 type NoteFormProps = {
   onSave: (text: string) => Promise<void>;
@@ -11,6 +11,8 @@ export function NoteForm({ onSave }: NoteFormProps) {
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const used = countNoteCharacters(text);
+  const tooMany = Math.max(0, used - MAX_NOTE_LENGTH);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -41,8 +43,12 @@ export function NoteForm({ onSave }: NoteFormProps) {
         value={text}
         onChange={(event) => setText(event.target.value)}
         aria-invalid={error !== null}
-        aria-describedby={error ? "note-error" : undefined}
+        aria-describedby={error ? "note-counter note-error" : "note-counter"}
       />
+      <p id="note-counter" className={tooMany > 0 ? "error" : "muted"}>
+        {used} of {MAX_NOTE_LENGTH} characters used
+        {tooMany > 0 && `, ${tooMany} too many`}
+      </p>
       {error && (
         <p id="note-error" className="error" role="alert">
           {error}
