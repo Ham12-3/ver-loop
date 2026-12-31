@@ -1,0 +1,21 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Test output and review evidence stay on this machine
+test-results/
+playwright-report/
+.evidence/
+
+# Claude Code local files
+.claude/worktrees/
+.claude/settings.local.json
+.claude/.cc-writes/
+
+.DS_Store
