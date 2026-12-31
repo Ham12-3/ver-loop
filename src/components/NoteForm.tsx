@@ -39,7 +39,10 @@ export function NoteForm({ onSave }: NoteFormProps) {
         id="note-text"
         rows={4}
         value={text}
-        onChange={(event) => setText(event.target.value)}
+        onChange={(event) => {
+          setText(event.target.value);
+          setError(null);
+        }}
         aria-invalid={error !== null}
         aria-describedby={error ? "note-error" : undefined}
       />
