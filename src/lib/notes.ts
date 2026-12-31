@@ -7,6 +7,10 @@ export type Note = {
 
 export type NoteCheck = { ok: true; text: string } | { ok: false; error: string };
 
+export function countNoteCharacters(text: string): number {
+  return text.trim().length;
+}
+
 export function checkNoteText(input: unknown): NoteCheck {
   if (typeof input !== "string") {
     return { ok: false, error: "Write a note first." };
